@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Архив статей</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body {
+            background: #1abc9c;
+            font-family: Tahoma, Arial, sans-serif;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header img {
+            height: 50px;
+            margin-bottom: 10px;
+        }
+        .archive {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .one-post {
+            background: white;
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .post-title {
+            color: #2c3e50;
+            margin-top: 0;
+            border-bottom: 2px solid #1abc9c;
+            padding-bottom: 10px;
+        }
+        .article-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        .article-author {
+            font-weight: bold;
+        }
+        .article-created-date {
+            font-style: italic;
+        }
+        .article-text {
+            line-height: 1.6;
+            color: #34495e;
+        }
+        .logo {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .logo img {
+            height: 50px;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo">
+        <img src="{% static 'img/logo.png' %}" alt="Логотип блога">
+    </div>
+    
+    <div class="header">
+        <h1>Архив статей</h1>
+        <p>Все статьи нашего блога</p>
+    </div>
+    
+    <div class="archive">
+        {% for post in posts %}
+        <div class="one-post">
+            <h2 class="post-title">
+    <a href="{% url 'get_article' article_id=post.id %}" class="article-link">
+        {{ post.title }}
+    </a>
+</h2>
+            <div class="article-info">
+                <div class="article-author">{{ post.author.username }}</div>
+                <div class="article-created-date">{{ post.created_date }}</div>
+            </div>
+            <p class="article-text">{{ post.get_excerpt }}</p>
+        </div>
+        {% empty %}
+        <div class="one-post">
+            <p>Статей пока нет. Будьте первым!</p>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
